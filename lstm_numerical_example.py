@@ -1,16 +1,4 @@
-"""
-LSTM Numerical Example (from PDF)
-==================================
-Input sequence: [1, 2, 3, 4] — predict the next value.
-All weights and biases are fixed (no training); we manually
-forward-pass through 4 time steps and then apply a linear
-output layer to produce a scalar prediction.
-"""
-
 import numpy as np
-
-
-# ── Activation helpers ────────────────────────────────────────────────────────
 
 def sigmoid(x):
     return 1 / (1 + np.exp(-x))
@@ -18,9 +6,6 @@ def sigmoid(x):
 def tanh(x):
     return np.tanh(x)
 
-
-# ── Fixed LSTM Parameters (from the PDF) ─────────────────────────────────────
-#
 #   Input  dimension  : 1
 #   Hidden dimension  : 1
 #
@@ -44,16 +29,16 @@ Wo, Uo, bo = 0.6, 0.4, 0.15
 # Linear output layer  →  ŷ = Wy * h_t + by
 Wy, by_out = 1.0, 0.5
 
-# ── Initial states ────────────────────────────────────────────────────────────
+#  Initial states 
 
 h = 0.0   # hidden state  h_0
 c = 0.0   # cell state    c_0
 
-# ── Input sequence ────────────────────────────────────────────────────────────
+# Input sequence 
 
 sequence = [1, 2, 3, 4]
 
-# ── Forward pass ──────────────────────────────────────────────────────────────
+# Forward pass 
 
 print("=" * 55)
 print("      LSTM Numerical Example – Forward Pass")
@@ -95,7 +80,7 @@ for t, x in enumerate(sequence, start=1):
     print(f"\n  6) Hidden state update")
     print(f"     h = o×tanh(c) = {o:.4f}×tanh({c:.4f}) = {h:.4f}")
 
-# ── Output prediction ─────────────────────────────────────────────────────────
+# Output prediction
 
 y_hat = Wy * h + by_out
 
